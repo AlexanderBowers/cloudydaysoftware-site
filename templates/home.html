@@ -1,89 +1,110 @@
 
-  <section class="section-shaped">
-    <div class="shape-circles">
-      <span class="circle-1"></span><span class="circle-2"></span><span class="circle-3"></span><span class="circle-4"></span>
+<section class="hero band">
+  <svg class="sky" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1180" cy="150" r="92" fill="#ffd45e"/>
+    <g fill="#b5defc"><circle cx="180" cy="560" r="130"/><circle cx="380" cy="500" r="160"/><circle cx="600" cy="580" r="130"/><circle cx="860" cy="520" r="150"/><circle cx="1080" cy="430" r="190"/><circle cx="1340" cy="480" r="170"/><rect y="560" width="1440" height="140"/></g>
+    <g fill="#dcf0ff"><circle cx="60" cy="640" r="120"/><circle cx="270" cy="650" r="110"/><circle cx="520" cy="680" r="110"/><circle cx="760" cy="640" r="120"/><circle cx="960" cy="590" r="130"/><circle cx="1200" cy="570" r="150"/><circle cx="1420" cy="620" r="130"/><rect y="610" width="1440" height="90"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>We make games and automate the busywork.</h1>
+      <p>Cloudy Day Software is a small Utah studio. We make our own games, build games for other people, and set up workflows that run without you.</p>
+      <p class="actions"><a class="btn" href="#contact">Start a project</a><a class="btn quiet" href="#games">See the games</a></p>
     </div>
-    <div class="container" style="position: relative; z-index: 5;">
-      <span class="badge-argon badge-argon-light">Independent game studio</span>
-      <h1 class="hero-title">Small card games<br>for across the table.</h1>
-      <p class="hero-lead">
-        Cloudy Day Games makes quick, easy-to-learn card games you can play face to face while you wait for dinner,
-        with a solo ladder and online play for when nobody is across the table.
-      </p>
+    <img class="cards" src="/img/cards.webp" alt="Three cards from Critical Count: minus one, twenty and plus two" width="900" height="553">
+  </div>
+  <svg class="front" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 170V96c60-50 150-46 196 6 40-66 170-74 222-6 50-48 140-40 172 14 56-62 176-60 222 2 44-70 190-86 250-10 50-56 150-50 190 8 46-46 140-46 188-12v72z"/></svg>
+</section>
+
+<section class="games band" id="games">
+  <div class="wrap">
+    <div class="phones">
+      <img src="/img/cc-ladder.webp" alt="Critical Count stage 11, where the opponent gains a special card" width="560" height="1218" loading="lazy">
+      <img src="/img/cc-table.webp" alt="A Critical Count table with the player on exactly 20" width="560" height="1218" loading="lazy">
     </div>
-      <div class="separator-bottom">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 100" preserveAspectRatio="none">
-          <polygon class="separator-fill" points="2560 0 2560 100 0 100"></polygon>
-        </svg>
-      </div>
-  </section>
+    <div>
+      <h2>Games</h2>
+      <h3 id="critical-count">Critical Count</h3>
+      <p class="lead">Get as close to the target as you can without going over. It's a quick card duel for Android, and it's free on Google Play.</p>
+      <ul class="facts">
+        <li><b>50 stages</b> on the solo ladder</li>
+        <li><b>12 Modifiers</b> in the deck you build</li>
+        <li><b>2 players</b> on one phone, or online</li>
+      </ul>
+      <p class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.cloudydaygames.criticalcount">Get it on Google Play</a></p>
+      <h3>Games for you</h3>
+      <p>Bring an idea, a prototype or a game that stalled halfway. We can build a small game from scratch, add a feature, fix bugs, or get it ready for release. We work in Godot, Unity and Unreal Engine.</p>
+    </div>
+  </div>
+</section>
 
-  <main class="container">
-    <section id="critical-count" class="card-argon card-overlap">
-      <div class="game-grid">
-        <div>
-          <span class="badge-argon badge-argon-primary" style="margin-bottom: 0.6rem;">Our first game &bull; Android</span>
-          <h2 style="font-size: 2rem; margin-bottom: 0.75rem;">Critical Count</h2>
-          <p style="margin-bottom: 1rem;">
-            Get as close to the target as you can without going over. Draw from your own 40-card deck, play
-            Modifiers to nudge your score, and win three sets to take the match. Simple enough for blackjack
-            players, with special Modifiers like Copy, Trade Totals and Veto waiting further up the ladder.
-          </p>
-          <div class="feature-pills">
-            <span class="badge-argon badge-argon-primary" style="margin:0;">50-stage ladder</span>
-            <span class="badge-argon badge-argon-info" style="margin:0;">12-card Modifier deck</span>
-            <span class="badge-argon badge-argon-success" style="margin:0;">Local 2-player &amp; online</span>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center;">
-            <a href="https://play.google.com/store/apps/details?id=com.cloudydaygames.criticalcount" class="btn-argon btn-argon-primary">Get it on Google Play</a>
-            <a href="/privacy" class="btn-argon btn-argon-white" style="border: 1px solid #e9ecef;">Privacy Policy</a>
-          </div>
-        </div>
+<section class="auto band" id="automation">
+  <div class="wrap">
+    <div class="auto-text">
+      <h2>Automated workflows</h2>
+      <p class="lead">If you do the same steps on a computer every day or every week, a script can probably do them for you.</p>
+    </div>
+    <ul class="jobs">
+      <li><h3>Reports</h3><p>Gather the numbers, do the math and deliver the result on a schedule.</p></li>
+      <li><h3>Moving data</h3><p>Copy, clean and match information between files, sites and tools.</p></li>
+      <li><h3>Bots</h3><p>Discord bots that answer questions, post updates and handle routine jobs.</p></li>
+      <li><h3>Testing</h3><p>Checks that run on every change, so bugs show up before your players find them.</p></li>
+    </ul>
+    <div class="run">
+      <h3>One we run every day</h3>
+      <p>Our price predictor forecasts 16 items in Old School RuneScape. Nobody has to press a button.</p>
+      <ol>
+        <li><b>Wake up</b><span>Starts on a daily schedule</span></li>
+        <li><b>Collect</b><span>Pulls years of prices and trade volume</span></li>
+        <li><b>Check</b><span>Tests each forecast against the past year</span></li>
+        <li><b>Publish</b><span>Posts the next 7 days online</span></li>
+      </ol>
+      <a href="https://github.com/ILikeClouds/osrs-price-predictor">See the code on GitHub</a>
+    </div>
+  </div>
+</section>
 
-        <div class="board-widget">
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:#adb5bd;">
-            <span>Stage 3 &bull; Target 20</span>
-            <span style="color:#2dce89;">Best of five</span>
-          </div>
-          <div class="board-scores">
-            <div>
-              <div class="score-caption">You</div>
-              <div class="score-num">18 / 20</div>
-            </div>
-            <div style="font-weight:700; color:#8898aa; font-size:0.85rem;">VS</div>
-            <div>
-              <div class="score-caption">Them</div>
-              <div class="score-num" style="color:#ffffff;">17</div>
-            </div>
-          </div>
-          <div style="font-size:0.8rem; color:rgba(255,255,255,0.8); line-height:1.45;">
-            Win sets to earn Medals, buy new Modifiers in the Modifier Shop, and chase your best streak in Endless.
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="apps band" id="apps">
+  <div class="wrap">
+    <div>
+      <h2>Apps</h2>
+      <h3>Good Intentions</h3>
+      <p class="tag">In development for Android</p>
+      <p class="lead">You pick up your phone to look something up, and 40 minutes later you're still scrolling. Good Intentions checks in and reminds you what you meant to do.</p>
+      <p>It has no ads and no accounts, and everything stays on your phone.</p>
+      <h3>Apps for you</h3>
+      <p>We can build a simple app, add to one you already have, or finish one that someone else started.</p>
+    </div>
+    <div class="phones">
+      <img src="/img/gi-focus.webp" alt="Good Intentions focus list with laundry at the top" width="540" height="1197" loading="lazy">
+      <img src="/img/gi-checkin.webp" alt="A Good Intentions time check after five minutes" width="540" height="1197" loading="lazy">
+    </div>
+  </div>
+</section>
 
-    <section class="feature-row">
-      <div class="mini-card-argon">
-        <div class="icon-shape badge-argon-primary">&#127924;</div>
-        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Your own Modifier deck</h3>
-        <p style="font-size: 0.92rem;">
-          Pick 12 Modifiers from your collection: plus and minus cards, cards you can flip, and specials that change the whole table.
-        </p>
-      </div>
-      <div class="mini-card-argon">
-        <div class="icon-shape badge-argon-info">&#129309;</div>
-        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Face to face or online</h3>
-        <p style="font-size: 0.92rem;">
-          Play across a table on one phone with no internet needed, climb the solo ladder offline, or play friends online.
-        </p>
-      </div>
-      <div class="mini-card-argon">
-        <div class="icon-shape badge-argon-success">&#9729;&#65039;</div>
-        <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Optional cloud save</h3>
-        <p style="font-size: 0.92rem;">
-          Turn on cloud save to keep your progress in your own Google Play Games account when you change phones.
-        </p>
-      </div>
-    </section>
-  </main>
+<section class="sites band" id="websites">
+  <div class="wrap">
+    <h2>Websites</h2>
+    <p class="lead">We build small, fast sites for businesses and projects, and fix ones that are broken or out of date. This site is one of ours.</p>
+  </div>
+</section>
+
+<section class="how band">
+  <div class="wrap">
+    <h2>How a project works</h2>
+    <ol>
+      <li><h3>Tell us what you need</h3><p>A few sentences is plenty. New and half-finished projects are both welcome.</p></li>
+      <li><h3>Get it in writing</h3><p>You see what's included, the price and the delivery date before any work starts.</p></li>
+      <li><h3>Watch it come together</h3><p>You talk directly with Alex, the person writing the code.</p></li>
+    </ol>
+    <p class="about">Alex is a U.S. Navy veteran with a B.S. in Computer Science.</p>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <h2>What are you working on?</h2>
+    <p class="lead">Send a short note about the project, what already exists and when you need it.</p>
+    <a class="btn big" href="mailto:alex@cloudydaysoftware.com?subject=New%20project">alex@cloudydaysoftware.com</a>
+  </div>
+</section>

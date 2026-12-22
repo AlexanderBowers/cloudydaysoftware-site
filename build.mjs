@@ -12,14 +12,14 @@ const layout = read("./templates/layout.html");
 const home = read("./templates/home.html");
 const legal = read("./templates/legal.html");
 
-function page(title, current, content) {
+// Clean-URL path of the page, used for its canonical link and share card.
+function page(path, title, description, content) {
   return layout
     .replaceAll("{{TITLE}}", title)
-    .replaceAll("{{NAV_HOME}}", current === "home" ? "active" : "")
-    .replaceAll("{{NAV_PRIVACY}}", current === "privacy" ? "active" : "")
-    .replaceAll("{{NAV_DELETE}}", current === "delete" ? "active" : "")
-    .replaceAll("{{NAV_TERMS}}", current === "terms" ? "active" : "")
-    .replaceAll("{{CONTENT}}", content);
+    .replaceAll("{{DESCRIPTION}}", description)
+    .replaceAll("{{URL}}", `${SITE}${path}`)
+    .replaceAll("{{HOME}}", path === "/" ? "" : "/")
+    .replaceAll("{{CONTENT}}", () => content);
 }
 
 // The markdown as page body: its own top heading dropped (the page header says it),
@@ -34,20 +34,23 @@ export function renderLegal(markdown) {
   return marked.parse(md, { gfm: true });
 }
 
-const legalPage = (badge, heading, file) =>
-  legal.replaceAll("{{BADGE}}", badge)
-       .replaceAll("{{HEADING}}", heading)
-       .replaceAll("{{BODY}}", renderLegal(read(`./content/${file}`)));
+const legalPage = (heading, file) =>
+  legal.replaceAll("{{HEADING}}", heading)
+       .replaceAll("{{BODY}}", () => renderLegal(read(`./content/${file}`)));
 
 rmSync(new URL("./dist", import.meta.url), { recursive: true, force: true });
 mkdirSync(new URL("./dist", import.meta.url));
 cpSync(new URL("./static", import.meta.url), new URL("./dist", import.meta.url), { recursive: true });
 
 const out = {
-  "index.html": page("Cloudy Day Games", "home", home),
-  "privacy.html": page("Privacy Policy - Critical Count", "privacy", legalPage("Privacy", "Privacy Policy", "PRIVACY.md")),
-  "delete-account.html": page("Delete your account - Critical Count", "delete", legalPage("Data safety", "Delete your account", "ACCOUNT_DELETION.md")),
-  "terms.html": page("Terms of Service - Critical Count", "terms", legalPage("Terms", "Terms of Service", "TERMS.md")),
+  "index.html": page("/", "Cloudy Day Software | Games and automated workflows",
+    "Cloudy Day Software makes games, automated workflows, apps and websites in Utah. Home of Cloudy Day Games and Critical Count.", home),
+  "privacy.html": page("/privacy", "Privacy Policy - Critical Count",
+    "What Critical Count handles when you play, who handles it, and the choices you have.", legalPage("Privacy Policy", "PRIVACY.md")),
+  "delete-account.html": page("/delete-account", "Delete your account - Critical Count",
+    "How to delete your Critical Count online account and its data.", legalPage("Delete your account", "ACCOUNT_DELETION.md")),
+  "terms.html": page("/terms", "Terms of Service - Critical Count",
+    "The terms for playing Critical Count.", legalPage("Terms of Service", "TERMS.md")),
   "app-ads.txt": APP_ADS_TXT,
   "robots.txt": `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`,
   "sitemap.xml": `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["/", "/privacy", "/delete-account", "/terms"].map((p) => `  <url><loc>${SITE}${p === "/" ? "/" : p}</loc></url>`).join("\n")}\n</urlset>\n`,
